@@ -16,7 +16,8 @@ button { min-width: 64px; }
 .row svg { flex: none; }
 .text { flex: 1; min-width: 0; }
 .title, .meta { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.meta { font-size: 12px; opacity: .65; }
+.meta { font-size: 12px; color: light-dark(#59636e, #9198a1); }
+.meta .branch { color: CanvasText; }
 .branch { display: inline-block; margin-right: 4px; padding: 0 5px; border: 1px solid currentColor; border-radius: 8px; font-size: 11px; font-weight: 600; }
 #more { display: block; width: calc(100% - 16px); margin: 8px; }
 dialog { width: min(92vw, 600px); max-height: 85vh; padding: 12px; overflow-wrap: anywhere; }

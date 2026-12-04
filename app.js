@@ -140,19 +140,20 @@ function graphSvg(row, width, step) {
 
 function render() {
   const rows = layout(history_.visible());
-  const columns = Math.max(1, ...rows.flatMap(r => [r.col, ...r.top.flat(), ...r.bottom.flat()]).map(i => i + 1));
+  // 行ごとの列数。線が少ない行はコミット名を広く表示する
+  const count = r => Math.max(r.col, ...r.top.flat(), ...r.bottom.flat()) + 1;
+  const columns = Math.max(1, ...rows.map(count));
   const step = Math.min(14, 120 / columns); // 列が多いときは詰める
-  const width = Math.ceil((columns - 1) * step) + 14;
   $('graph').replaceChildren(...rows.map(row => {
     const c = row.commit;
-    const title = element('span', undefined, 'title');
-    for (const name of branches.get(c.sha) ?? []) title.append(element('b', name, 'branch'));
-    title.append(c.title);
+    const meta = element('span', undefined, 'meta');
+    for (const name of branches.get(c.sha) ?? []) meta.append(element('b', name, 'branch'));
+    meta.append(`${formatDate(c.date)}　${c.author}`);
     const text = element('span', undefined, 'text');
-    text.append(title, element('span', `${formatDate(c.date)}　${c.author}`, 'meta'));
+    text.append(element('span', c.title, 'title'), meta);
     const button = element('button', undefined, 'row');
     button.type = 'button';
-    button.append(graphSvg(row, width, step), text);
+    button.append(graphSvg(row, Math.ceil((count(row) - 1) * step) + 14, step), text);
     button.onclick = () => showDetail(c.sha);
     const li = element('li');
     li.append(button);
